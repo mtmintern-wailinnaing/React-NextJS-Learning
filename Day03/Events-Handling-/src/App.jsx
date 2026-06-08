@@ -7,6 +7,7 @@ import { PackingList, People } from './components/ConditionalRendering'
 import { ToDoList } from './components/ToDoList'
 import { ProductList } from './components/ProductList'
 import { LifeCycleTest } from './components/LifeCycleTest'
+import { SimpleForm } from './components/SimpleForm'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -19,6 +20,7 @@ function App() {
       <ToDoList />
       <ProductList />
       <LifeCycleTest />
+      <SimpleForm />
     </>
   )
 }
