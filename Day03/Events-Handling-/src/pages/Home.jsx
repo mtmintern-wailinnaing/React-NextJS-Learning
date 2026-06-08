@@ -3,7 +3,6 @@ import ZodForm from "../components/FormZodWithAction";
 import { LifeCycleTest } from "../components/LifeCycleTest";
 import Navbar from "../components/Navbar";
 import { ProductList } from "../components/ProductList";
-import { SimpleForm } from "../components/SimpleForm";
 import { ToDoList } from "../components/ToDoList";
 
 export default function Home() {
@@ -17,7 +16,6 @@ export default function Home() {
             <ToDoList />
             <ProductList />
             <LifeCycleTest />
-            <SimpleForm />
             <ZodForm />
         </>
     );

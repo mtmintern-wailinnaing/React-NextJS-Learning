@@ -2,7 +2,7 @@ import z from "zod";
 import Navbar from "../components/Navbar";
 import { SubmitButton } from "../components/SubmitButton";
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 const registerSchema = z.object({
     username: z.string().trim().min(3, "Name must have at least 3 characters"),
@@ -25,10 +25,9 @@ export default function Register() {
             username: formData.get("username") || '',
             email: formData.get("email") || '',
             password: formData.get("password") || '',
-            age: formData.get("age") ? Number(formData.get("age")) : '', // String ကို Number ပြောင်းရန်
-            city: formData.get("city") || '',
+            age: formData.get("age") ? Number(formData.get("age")) : '',
             gender: formData.get("gender") || '',
-            acceptTerms: formData.get("acceptTerms") || '' // Checkbox တန်ဖိုး ဖမ်းခြင်း
+            acceptTerms: formData.get("acceptTerms") || ''
         };
 
 

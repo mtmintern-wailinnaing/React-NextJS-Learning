@@ -4,3 +4,7 @@ body {
   max-width: 1200px;
   margin: 0 auto;
 }
+
+input {
+  border: 1px solid black !important;
+}
