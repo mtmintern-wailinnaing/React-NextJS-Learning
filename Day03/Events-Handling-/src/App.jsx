@@ -6,6 +6,7 @@ import './App.css'
 import { PackingList, People } from './components/ConditionalRendering'
 import { ToDoList } from './components/ToDoList'
 import { ProductList } from './components/ProductList'
+import { LifeCycleTest } from './components/LifeCycleTest'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -17,6 +18,7 @@ function App() {
       <People /> {/* Condional Rendering Tesing */}
       <ToDoList />
       <ProductList />
+      <LifeCycleTest />
     </>
   )
 }

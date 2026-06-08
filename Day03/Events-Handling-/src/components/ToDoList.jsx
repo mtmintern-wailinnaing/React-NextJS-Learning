@@ -5,7 +5,7 @@ export const ToDoList = () => {
         { id: 3, task: "Passing Data From Parent to Child...", isCompleted: true },
         { id: 4, task: "Events Handling...", isCompleted: true },
         { id: 5, task: "Conditional Rendering...", isCompleted: true },
-        { id: 5, task: "Components Life Cycle...", isCompleted: false },
+        { id: 6, task: "Components Life Cycle...", isCompleted: false },
     ]
 
     return (
