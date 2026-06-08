@@ -8,7 +8,7 @@ export const LifeCycleTest = () => {
         <div style={{ textAlign: 'center', fontFamily: 'Arial', padding: '40px' }}>
             <h2>React Component Lifecycle Test</h2>
 
-            <button
+            <button className="bg-amber-300"
                 onClick={() => setShowDemo(!showDemo)}
                 style={{ padding: '10px 20px', fontSize: '16px', cursor: 'pointer', marginBottom: '20px' }}
             >

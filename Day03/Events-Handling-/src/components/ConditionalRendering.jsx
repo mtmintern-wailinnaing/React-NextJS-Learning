@@ -32,27 +32,28 @@ const Person = ({ name, gender, age }) => {
 function Drink({ name }) {
     return (
         <section>
-            <h1>{name}</h1>
+            <h1 className="text-2xl text-green-300">{name}</h1>
 
             {name === "tea" ? (
                 <dl>
-                    <dt>Part of plant</dt>
-                    <dd>leaf </dd>
-                    <dt>Caffeine content</dt>
-                    <dd>15–70 mg/cup </dd>
-                    <dt>Age</dt>
-                    <dd>4,000+ years </dd>
+                    <dt >Part of plant</dt>
+                    <dd className="mx-10">leaf </dd>
+                    <dt >Caffeine content</dt>
+                    <dd className="mx-10">15–70 mg/cup </dd>
+                    <dt >Age</dt>
+                    <dd className="mx-10">4,000+ years </dd>
                 </dl>
             ) : (
                 <dl>
                     <dt>Part of plant</dt>
-                    <dd> bean </dd>
+                    <dd className="mx-10"> bean </dd>
                     <dt>Caffeine content</dt>
-                    <dd> 80–185 mg/cup </dd>
+                    <dd className="mx-10"> 80–185 mg/cup </dd>
                     <dt>Age</dt>
-                    <dd> 1,000+ years </dd>
+                    <dd className="mx-10"> 1,000+ years </dd>
                 </dl>
             )}
+
         </section>
     );
 }
@@ -67,9 +68,9 @@ export default function DrinkList() {
 }
 export const PackingList = () => {
     return (
-        <section>
-            <h2>Sally Ride's Packing List (Challenge II)</h2>
-            <ul>
+        <section className="  mx-auto">
+            <h2 className="text-lg text-mute-200">Sally Ride's Packing List (Challenge I)</h2>
+            <ul className="list-disc mx-10">
                 <Item
                     isPacked={true}
                     name="Space suit"
@@ -83,16 +84,17 @@ export const PackingList = () => {
                     name="Photo of Tam"
                 />
             </ul>
-            <h2>Challenge II</h2>
-            <ol>
+            <hr />
+            <h2 className="text-lg text-mute-200">Challenge II</h2>
+            <ol className="list-disc mx-10">
                 <ImportanceItem name="Apple" importance={6} />
                 <ImportanceItem name="Banana" importance={0} />
                 <ImportanceItem name="Orange" importance={8} />
             </ol>
-            <h2>Challenge-III</h2>
-            <ol>
-                <DrinkList />
-            </ol>
+            <hr />
+            <h2 className="text-lg text-mute-200">Challenge-III</h2>
+            <DrinkList />
+            <hr />
         </section>
     );
 }

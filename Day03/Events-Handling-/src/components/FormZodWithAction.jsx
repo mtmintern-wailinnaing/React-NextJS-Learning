@@ -29,7 +29,6 @@ const ZodForm = () => {
                 formattedErrors[issue.path[0]] = issue.message;
             })
             setErrors(formattedErrors);
-            const errorMessages = validationResult.error.issues.map(issue => issue.message);
 
         } else {
             setErrors({});
@@ -40,7 +39,7 @@ const ZodForm = () => {
     }
     return (
         <div style={{ maxWidth: '600px', margin: 'auto' }}>
-            <h2>Registeration Form</h2>
+            <h2>First Time Testing Zod Validation With Form</h2>
             <form action={handleFormAction} style={{ maxWidth: '400px', margin: 'auto', padding: '20px' }}>
                 <label htmlFor="name">Name:</label>
                 <input type="text" style={{ display: 'block', maxWidth: '200px', padding: '10px', margin: '10px' }} name="username" defaultValue={oldData.username} />

@@ -1,31 +1,26 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
+
 import './App.css'
-import { PackingList, People } from './components/ConditionalRendering'
-import { ToDoList } from './components/ToDoList'
-import { ProductList } from './components/ProductList'
-import { LifeCycleTest } from './components/LifeCycleTest'
-import { SimpleForm } from './components/SimpleForm'
-import TestZod from './components/TestZod'
-import ZodForm from './components/FormZodWithAction'
 
+import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import Home from './pages/Home'
+import About from './pages/About'
+import NotFound from './pages/NotFound'
+import Register from './pages/Register'
+import ConditionalPage from './pages/ConditionalPage';
+import { ProductList } from './components/ProductList';
+
+const router = createBrowserRouter([
+  { path: '/', element: <Home /> },
+  { path: '/about', element: <About /> },
+  { path: '/register', element: <Register /> },
+  { path: '*', element: <NotFound /> },
+  { path: '/conditional-page', element: <ConditionalPage /> },
+  { path: '/products', element: <ProductList /> }
+
+])
 function App() {
-  const [count, setCount] = useState(0)
+  return <RouterProvider router={router} />
 
-  return (
-    <>
-      <ZodForm />
-      <h1>Hello I am continuous testing conditional rendering.....</h1>
-      <PackingList />
-      <People /> {/* Condional Rendering Tesing */}
-      <ToDoList />
-      <ProductList />
-      <LifeCycleTest />
-      {/* <SimpleForm /> */}
-    </>
-  )
 }
 
 export default App
