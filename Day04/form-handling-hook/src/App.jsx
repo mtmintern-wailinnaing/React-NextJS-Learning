@@ -1,7 +1,9 @@
 
 import './App.css'
 import { useTheme } from './hooks/UseTheme';
+import ApiTest from './pages/ApiTest';
 import Register from './pages/Register';
+import Todos from './pages/Todos';
 import UseEffectTest from './pages/UseEffectTest';
 
 function App() {
@@ -17,8 +19,12 @@ function App() {
       </button>
 
       <h1 className={`text-2xl ${isDarkMode ? 'text-white' : 'text-yellow-500'} `}>Hello I am Creating Simple Todo List</h1>
-      <UseEffectTest />
+      
       <Register />
+      <Todos />
+      <UseEffectTest />
+      <ApiTest />
+
     </div>
   )
 }
