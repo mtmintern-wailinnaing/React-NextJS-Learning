@@ -16,8 +16,8 @@ export default function TodoDashboard() {
         setEditText("");
     }
   return (
-    <div className="max-w-2xl mx-auto p-6 mt-10 bg-white rounded-2xl shadow-xl border border-gray-100">
-      <h1 className="text-3xl font-extrabold text-slate-800 mb-6 text-center">🎯 My Todo Dashboard</h1>
+    <div className="w-3/4 mx-auto p-6 mt-10 bg-white rounded-2xl shadow-xl border border-gray-100">
+      <h2 className="text-3xl font-extrabold text-slate-800 mb-6 text-center">  My Todo Dashboard</h2>
  
       <TodoInput />
  

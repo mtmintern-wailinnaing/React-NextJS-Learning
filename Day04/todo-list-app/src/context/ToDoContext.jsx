@@ -1,29 +1,34 @@
 import { createContext, useEffect, useState } from "react";
+import { useAuth } from "../hooks/useAuth";
+ 
 
 const TodoContext= createContext();
 function TodoProvider({children}){
-    const [todos,setTodos] = useState(()=>{
-        const savedTodos= localStorage.getItem("myTodos");
-        return savedTodos ? JSON.parse(savedTodos) : [];
+    const {user} =useAuth();
+    const [allTodos,setAllTodos] = useState(()=>{
+        const savedAllTodos= localStorage.getItem("myTodos");
+        return savedAllTodos ? JSON.parse(savedAllTodos) : [];
     });
 
     useEffect(()=>{
-        localStorage.setItem("myTodos",JSON.stringify(todos));
-    },[todos]);
+        localStorage.setItem("myTodos",JSON.stringify(allTodos));
+    },[allTodos]);
 
+    const currentUserTodos=allTodos.filter(todo=>todo.userId===user?.email);
     // create todo
     const addTodo=(title)=>{
         const newTodo={
             id:Date.now().toString(),
             title,
+            userId:user.email,
             isCompleted:false,
         };
-        setTodos((prev)=>[newTodo,...prev])
+        setAllTodos((prev)=>[newTodo,...prev])
     }
 
     // update status
     const toggleTodo=(id)=>{
-        setTodos((prev)=>
+        setAllTodos((prev)=>
         prev.map((todo)=>
         todo.id===id ?{...todo,isCompleted:!todo.isCompleted} : todo)
         );
@@ -31,7 +36,7 @@ function TodoProvider({children}){
 
     // update title
     const editTodo=(id,newTitle)=>{
-        setTodos((prev)=>
+        setAllTodos((prev)=>
         prev.map((todo)=>
         todo.id===id ? {...todo,title:newTitle} : todo
         ));
@@ -39,11 +44,11 @@ function TodoProvider({children}){
 
     // destroy task
     const deleteTodo=(id)=>{
-        setTodos((prev)=>prev.filter((todo)=>todo.id !== id));
+        setAllTodos((prev)=>prev.filter((todo)=>todo.id !== id));
     }
 
     return (
-        <TodoContext.Provider value={{todos,addTodo,toggleTodo,editTodo,deleteTodo}}>
+        <TodoContext.Provider value={{todos:currentUserTodos,addTodo,toggleTodo,editTodo,deleteTodo}}>
             {children}
         </TodoContext.Provider>
     )

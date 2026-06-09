@@ -22,7 +22,7 @@ console.log("active user",user)
             </span>
             <button 
               onClick={logout}
-              className="bg-red-600 hover:bg-red-700 text-white px-4 py-1.5 rounded-md text-sm font-bold shadow-md transition-all"
+              className="bg-red-600 cursor-pointer hover:bg-red-700 text-white px-4 py-1.5 rounded-md text-sm font-bold shadow-md transition-all"
             >
               Logout
             </button>
