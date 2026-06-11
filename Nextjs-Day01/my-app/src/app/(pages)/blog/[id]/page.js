@@ -2,7 +2,7 @@
 import { useParams, useRouter } from "next/navigation";
 
 export default function BlogDetailPage(){
-    const params= useParams();
+    const params= useParams(); 
     const {id} =  params;
     const router = useRouter();
     return (

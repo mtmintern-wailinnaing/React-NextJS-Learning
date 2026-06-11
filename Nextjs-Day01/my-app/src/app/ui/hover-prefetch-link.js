@@ -1,7 +1,7 @@
 'use client';
 
 import Link from "next/link";
-import { act, useState } from "react";
+import {  useState } from "react";
 
 export default function HoveerPrefetchLink({href,children}){
     const [active,setActive] = useState(false);
