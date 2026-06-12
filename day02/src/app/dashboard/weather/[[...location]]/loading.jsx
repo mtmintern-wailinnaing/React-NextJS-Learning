@@ -1,0 +1,46 @@
+export default function LoadingPage(){
+    return (
+        <>
+        <div className="max-w-md mx-auto mt-12 p-6 bg-gradient-to-br from-yellow-800 to-green-950 text-white rounded-3xl shadow-2xl border border-slate-700">
+                <div className="text-[11px] text-slate-400 uppercase tracking-widest mb-2 font-mono">
+              
+                </div>
+                <div className="flex animate-pulse flex-wrap gap-2 mb-6 justify-center">
+                     
+                </div>
+                <p className="text-red-400 text-sm p-2 animate-pulse"> </p>
+            </div>
+
+            <div className="max-w-md animate-pulse mx-auto mt-12 p-6 bg-gradient-to-br from-green-700 to-amber-400 text-white rounded-3xl shadow-2xl">
+                <div className="flex justify-between items-center mb-6">
+                    <div>
+                        <h1 className="text-2xl font-bold tracking-wide"></h1>
+                        <p className="text-xs text-blue-200 capitalize mt-1"></p>
+                    </div>
+                    <div  className="w-16 h-16" > </div>
+                </div>
+                <div className="text-center my-6">
+                    <h2 className="text-6xl font-extrabold font-mono inline-block relative">
+                        
+                        <span className="text-2xl font-normal absolute -top-2 -right-6"> </span>
+                    </h2>
+                </div>
+
+                <div className="grid grid-cols-2 gap-4 mt-6 pt-6 border-t border-blue-500/30 text-sm">
+                    <div className="bg-white/10 p-3 rounded-xl backdrop-blur-sm text-center">
+                        <p className="text-blue-200 text-xs mb-1">  </p>
+                        <p className="font-bold text-lg font-mono"> </p>
+
+                    </div>
+                    <div className="bg-white/10 p-3 rounded-xl backdrop-blur-sm text-center">
+                        <p className="font-bold text-lg font-mono"> </p>
+                        <p className="text-blue-200 text-xs mb-1">   </p>
+                    </div>
+                </div>
+                <p className="text-[10px] text-black text-center mt-6 italic">
+                    Weather Live  data successfully fetched From OpenWeatherMap API (usin api key)
+                </p>
+            </div>
+        </>
+    );
+}
