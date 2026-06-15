@@ -10,7 +10,9 @@ export const userService = {
     // geting all users
     getUsers: async function () {
         try {
-            const res = await fetch("https://jsonplaceholder.typicode.com/users");
+            const res = await fetch("https://jsonplaceholder.typicode.com/users",
+                
+            );
 
             if (!res.ok) {
                 throw new Error("Can't load data from jsonplaceholder...blah");

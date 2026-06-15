@@ -15,7 +15,7 @@ export const WeatherService = {
                 headers: {
                     "Context-Type": "application/json",
                 },
-                next: { revalidate: 60 }
+                cache:'no-store',
             }
         );
         if (!response.ok) return null;

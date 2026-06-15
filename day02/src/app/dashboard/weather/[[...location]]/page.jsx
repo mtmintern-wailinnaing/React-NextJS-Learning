@@ -1,5 +1,5 @@
  
- 
+  
 import { WeatherService } from "@/lib/WeatherService";
 import Link from "next/link";
 
