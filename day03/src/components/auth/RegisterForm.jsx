@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { registerUser } from "@/lib/api";
+import Link from "next/link";
 
 export default function RegisterForm() {
   const [username, setUsername] = useState("");
@@ -93,6 +94,10 @@ export default function RegisterForm() {
       <button type="submit" className="bg-blue-600 p-2 rounded font-semibold hover:bg-blue-700 transition mt-2">
         Register
       </button>
+      <div className="flex items-center justify-center gap-1"><span className="text-sm text-red-400">
+        Already have an account? 
+      </span>
+      <Link href="/login" className="underline text-blue-400 text-xs">Login Here</Link></div>
     </form>
   );
 }

@@ -45,10 +45,10 @@ export async function getPostById(id) {
 }
 
 // create post
-export async function createPost(data) {
-  return request('/api/posts', {
+export async function createPost(formData) {
+  return fetch('/api/posts', { // use fetch for image not include json
     method: "POST",
-    body: JSON.stringify(data),
+    body: formData, // should not json
   });
 }
 
