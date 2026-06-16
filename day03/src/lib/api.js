@@ -11,7 +11,29 @@ async function request(url, options) {
   return res.json();
 }
 
+// register
 
+export async function registerUser(data){
+  return request('/api/auth/register',{
+    method: "POST",
+    body: JSON.stringify(data),
+  })
+}
+
+// login
+export async function loginUser(data){
+  return request('/api/auth/login',{
+    method: "POST",
+    body: JSON.stringify(data),
+  })
+}
+
+// logout 
+export async function logoutUser(){
+  return request('/api/auth/logout',{
+    method: "POST" 
+  })
+}
 // all posts
 export async function getPosts() {
   return request('/api/posts');
@@ -22,7 +44,7 @@ export async function getPostById(id) {
   return request(`/api/posts/${id}`);
 }
 
-// create
+// create post
 export async function createPost(data) {
   return request('/api/posts', {
     method: "POST",
@@ -30,7 +52,7 @@ export async function createPost(data) {
   });
 }
 
-// update
+// update post
 export async function updatePost(id, data) {
   return request(`/api/posts/${id}`, {
     method: "PUT",
