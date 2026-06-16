@@ -1,14 +1,10 @@
 import PostTable from "@/components/posts/PostTable";
+import { postService } from "@/services/post.service";
 import Link from "next/link";
 
-async function getPosts() {
-  const res = await getPosts();
-  if (!res.ok) throw new Error("Failed to fetch posts");
-  return res.json();
-}
 
 export default async function Posts() {
-  const posts = await getPosts();
+  const posts = await postService.getAllPosts(); // calling direct posts from repo
 
   return (
     <div className="p-8 max-w-6xl mx-auto">

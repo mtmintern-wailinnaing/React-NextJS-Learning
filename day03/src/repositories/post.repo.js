@@ -1,12 +1,12 @@
 import { pool } from "@/lib/db"
 
 export const postRepository={
-    async findAll(){
+    async findAll(){ // find all posts
         const [rows]=await pool.query("SELECT * FROM posts ORDER BY created_at DESC");
         return rows;
     },
 
-    async findById(id){
+    async findById(id){ // find by id
         const [rows]= await pool.query("select * from posts where id=?",[id]);
         return rows[0] || null;
     },
@@ -23,7 +23,7 @@ export const postRepository={
         return result.affectedRows >0 ;
     },
 
-    async delete(id){
+    async delete(id){ // delete 
         const [result]=await pool.query("Delete from posts where id=?",[id]);
         return result.affectedRows >0;
     }
