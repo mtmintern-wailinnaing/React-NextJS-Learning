@@ -1,19 +1,23 @@
-
 "use client";
 import { deletePost } from "@/lib/api";
 import { Eye, Pencil, Trash, Image as ImageIcon } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 
 export default function PostTable({ posts }) {
   const router = useRouter();
 
+  const [localPosts, setLocalPosts] = useState(posts);
+
   const handleDelete = async (id) => {
     if (confirm("Are you sure you want to delete this post?")) {
-      try { 
-        await deletePost(id); 
+      try {
+        setLocalPosts((prev) => prev.filter((post) => post.id !== id));
+        await deletePost(id);
         router.refresh();
       } catch (error) {
+        setLocalPosts(posts);
         alert(error.message || "Can't delete right now! Try Again....");
       }
     }
@@ -24,26 +28,37 @@ export default function PostTable({ posts }) {
       <table className="min-w-full text-zinc-100 border-collapse">
         <thead>
           <tr className="bg-zinc-900 text-left border-b border-zinc-800">
-            <th className="p-4 text-xs font-semibold text-zinc-400 tracking-wider w-16">No:</th>
-            <th className="p-4 text-xs font-semibold text-zinc-400 tracking-wider">Post Info</th>
-            <th className="p-4 text-xs font-semibold text-zinc-400 tracking-wider hidden md:table-cell">Content</th>
-            <th className="p-4 text-xs font-semibold text-zinc-400 tracking-wider text-center w-40">Actions</th>
+            <th className="p-4 text-xs font-semibold text-zinc-400 tracking-wider w-16">
+              No:
+            </th>
+            <th className="p-4 text-xs font-semibold text-zinc-400 tracking-wider">
+              Post Info
+            </th>
+            <th className="p-4 text-xs font-semibold text-zinc-400 tracking-wider hidden md:table-cell">
+              Content
+            </th>
+            <th className="p-4 text-xs font-semibold text-zinc-400 tracking-wider text-center w-40">
+              Actions
+            </th>
           </tr>
         </thead>
         <tbody className="divide-y divide-zinc-800">
-          {posts.map((post, idx) => (
-            <tr key={post.id} className="hover:bg-zinc-900/30 transition-colors">
- 
-              <td className="p-4 text-sm text-zinc-500 font-medium">{idx + 1}</td>
-              
- 
+          {localPosts.map((post, idx) => (
+            <tr
+              key={post.id}
+              className="hover:bg-zinc-900/30 transition-colors"
+            >
+              <td className="p-4 text-sm text-zinc-500 font-medium">
+                {idx + 1}
+              </td>
+
               <td className="p-4">
                 <div className="flex items-center gap-3">
                   <div className="w-12 h-12 rounded bg-zinc-900 border border-zinc-800 flex-shrink-0 overflow-hidden flex items-center justify-center">
                     {post.image_url ? (
-                      <img 
-                        src={post.image_url} 
-                        alt={post.title} 
+                      <img
+                        src={post.image_url}
+                        alt={post.title}
                         className="w-full h-full object-cover"
                       />
                     ) : (
@@ -55,21 +70,20 @@ export default function PostTable({ posts }) {
                       {post.title}
                     </h3>
                     {post.username && (
-                      <span className="text-xs text-zinc-500">By @{post.username}</span>
+                      <span className="text-xs text-zinc-500">
+                        By @{post.username}
+                      </span>
                     )}
                   </div>
                 </div>
               </td>
-              
- 
+
               <td className="p-4 text-sm text-zinc-400 max-w-xs hidden md:table-cell">
                 <p className="line-clamp-2">{post.content}</p>
               </td>
-              
-        
+
               <td className="p-4 text-center">
                 <div className="flex justify-center items-center gap-2">
-               
                   <Link
                     href={`/posts/${post.id}`}
                     title="View Post"
@@ -77,7 +91,7 @@ export default function PostTable({ posts }) {
                   >
                     <Eye className="w-4 h-4" />
                   </Link>
- 
+
                   <Link
                     href={`/posts/${post.id}/edit`}
                     title="Edit Post"
@@ -85,7 +99,7 @@ export default function PostTable({ posts }) {
                   >
                     <Pencil className="w-4 h-4" />
                   </Link>
- 
+
                   <button
                     onClick={() => handleDelete(post.id)}
                     title="Delete Post"
@@ -95,13 +109,15 @@ export default function PostTable({ posts }) {
                   </button>
                 </div>
               </td>
-
             </tr>
           ))}
- 
+
           {posts.length === 0 && (
             <tr>
-              <td colSpan="4" className="p-12 text-center text-sm text-zinc-500">
+              <td
+                colSpan="4"
+                className="p-12 text-center text-sm text-zinc-500"
+              >
                 <div className="flex flex-col items-center justify-center gap-2">
                   <p>There are no posts available at the moment.</p>
                 </div>

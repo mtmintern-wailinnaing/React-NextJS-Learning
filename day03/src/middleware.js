@@ -1,29 +1,28 @@
 import { NextResponse } from "next/server";
 
 export function middleware(request) {
-    const {pathname} = request.nextUrl;
+  const { pathname } = request.nextUrl;
 
-    const sessionId= request.cookies.get("session_id")?.value;
+  const sessionId = request.cookies.get("session_id")?.value;
 
-    const isProtectedRoute= pathname.startsWith("/posts") || pathname.startsWith("/dashboard");
+  const isProtectedRoute =
+    pathname.startsWith("/posts") || pathname.startsWith("/dashboard");
 
-    const isAuthRoute= pathname === "/login" || pathname==="/register";
+  const isAuthRoute = pathname === "/login" || pathname === "/register";
 
-    if(isProtectedRoute && !sessionId){
-        const loginUrl=new URL("/login",request.url);
-        return NextResponse.redirect(loginUrl);
-    }
+  if (isProtectedRoute && !sessionId) {
+    const loginUrl = new URL("/login", request.url);
+    return NextResponse.redirect(loginUrl);
+  }
 
-    if(isAuthRoute && sessionId){
-        const postUrl=new URL("/posts", request.url);
-        return NextResponse.redirect(postUrl);
-    }
+  if (isAuthRoute && sessionId) {
+    const postUrl = new URL("/posts", request.url);
+    return NextResponse.redirect(postUrl);
+  }
 
-    return NextResponse.next();
+  return NextResponse.next();
 }
 
-export const config={
-    matcher: [
-"/((?!api|_next|_next|favicon.ico).*)",
-    ],
-}
+export const config = {
+  matcher: ["/posts/:path*", "/dashboard/:path*", "/login", "/register"],
+};
